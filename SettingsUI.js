@@ -15,6 +15,9 @@ class SettingsUI {
         // Track FPS display state
         this.showFpsDisplay = false;
 
+        // Track hit error meter state
+        this.showHitErrorMeter = true;  // Default enabled
+
         // Key binding related properties
         this.currentKeyBindings = {
             lane1: 's',
@@ -118,6 +121,13 @@ class SettingsUI {
                                     <span class="toggle-slider"></span>
                                 </label>
                         </div>
+                        <div class="toggle-option">
+                            <span>Show Hit Error Meter (Timing Bar)</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="hitErrorMeterToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                        </div>
                     </div>
                 </div>
 
@@ -190,6 +200,24 @@ class SettingsUI {
                     this.showFpsDisplay = isEnabled;
                     fpsToggle.checked = isEnabled;
                 }
+
+                // Save the setting
+                this.saveSettings();
+            });
+        }
+
+        // Add Hit Error Meter toggle event listener
+        const hitErrorMeterToggle = document.getElementById('hitErrorMeterToggle');
+        if (hitErrorMeterToggle) {
+            // Set initial state
+            hitErrorMeterToggle.checked = this.showHitErrorMeter;
+
+            // Add change listener
+            hitErrorMeterToggle.addEventListener('change', () => {
+                this.showHitErrorMeter = hitErrorMeterToggle.checked;
+
+                // Update GameConfig if needed
+                GameConfig.VISUAL.HIT_ERROR_METER.ENABLED = this.showHitErrorMeter;
 
                 // Save the setting
                 this.saveSettings();
@@ -432,6 +460,7 @@ class SettingsUI {
             if (gameSettings) {
                 this.zenModeActive = gameSettings.zenMode || false;
                 this.showFpsDisplay = gameSettings.showFps || false; // Load FPS display setting
+                this.showHitErrorMeter = gameSettings.showHitErrorMeter !== undefined ? gameSettings.showHitErrorMeter : true; // Load hit error meter setting (default: true)
             }
 
             // Apply zen mode if active
@@ -444,6 +473,15 @@ class SettingsUI {
             if (fpsToggle) {
                 fpsToggle.checked = this.showFpsDisplay;
             }
+
+            // Update the Hit Error Meter toggle checkbox
+            const hitErrorMeterToggle = document.getElementById('hitErrorMeterToggle');
+            if (hitErrorMeterToggle) {
+                hitErrorMeterToggle.checked = this.showHitErrorMeter;
+            }
+
+            // Apply hit error meter setting to GameConfig
+            GameConfig.VISUAL.HIT_ERROR_METER.ENABLED = this.showHitErrorMeter;
 
             // Update UI to match loaded settings
             this.updateAllKeyBindingButtons();
@@ -463,7 +501,8 @@ class SettingsUI {
             // Save other game settings
             await this.playerDataManager.saveGameSettings({
                 zenMode: this.zenModeActive,
-                showFps: this.showFpsDisplay // Save FPS display setting
+                showFps: this.showFpsDisplay, // Save FPS display setting
+                showHitErrorMeter: this.showHitErrorMeter // Save hit error meter setting
             });
 
             // Update the current game if it's running
