@@ -30,6 +30,9 @@ class GameManager {
         this.canvas = document.getElementById('gameWorld');
         this.ctx = this.canvas.getContext('2d');
 
+        // Use global viewport manager (initialized in Main.js)
+        this.viewportManager = window.viewportManager;
+
         // Initialize timing system with audio element
         this.timingSystem = new TimingSystem(this.music, this.config);
 
@@ -183,7 +186,7 @@ class GameManager {
     initialize() {
         // Calculate lane positions
         const totalLaneWidth = this.config.LANES.WIDTH * this.config.LANES.COUNT;
-        const offsetX = (this.canvas.width - totalLaneWidth) / 2;
+        const offsetX = (this.config.CANVAS.WIDTH - totalLaneWidth) / 2;
         this.laneStartX = offsetX;
 
         // Reset state
@@ -737,13 +740,13 @@ class GameManager {
         this.ctx.setLineDash([5, 5]);
         this.ctx.beginPath();
         this.ctx.moveTo(0, this.config.NOTE.VISUAL_HIT_ZONE_Y);
-        this.ctx.lineTo(this.canvas.width, this.config.NOTE.VISUAL_HIT_ZONE_Y);
+        this.ctx.lineTo(this.config.CANVAS.WIDTH, this.config.NOTE.VISUAL_HIT_ZONE_Y);
         this.ctx.stroke();
 
         this.ctx.strokeStyle = 'rgba(255, 0, 0, 0.3)';
         this.ctx.beginPath();
         this.ctx.moveTo(0, this.config.NOTE.HIT_ZONE_Y);
-        this.ctx.lineTo(this.canvas.width, this.config.NOTE.HIT_ZONE_Y);
+        this.ctx.lineTo(this.config.CANVAS.WIDTH, this.config.NOTE.HIT_ZONE_Y);
         this.ctx.stroke();
 
         this.ctx.setLineDash([]);
@@ -792,10 +795,10 @@ class GameManager {
     drawStartMenu() {
         this.canvas.style.cursor = 'pointer';
         this.ctx.fillStyle = 'black';
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillRect(0, 0, this.config.CANVAS.WIDTH, this.config.CANVAS.HEIGHT);
 
-        const centerX = this.canvas.width / 2;
-        const centerY = this.canvas.height / 2;
+        const centerX = this.config.CANVAS.WIDTH / 2;
+        const centerY = this.config.CANVAS.HEIGHT / 2;
 
         // Song title
         if (this.songData && this.songData.title) {
@@ -841,7 +844,7 @@ class GameManager {
         if (this.debugMode && this.devModeEnabled) {
             this.ctx.font = '14px nunito';
             this.ctx.fillStyle = 'rgba(0, 255, 0, 0.5)';
-            this.ctx.fillText('Developer Mode: Scores will be saved', centerX, this.canvas.height - 20);
+            this.ctx.fillText('Developer Mode: Scores will be saved', centerX, this.config.CANVAS.HEIGHT - 20);
         }
     }
 
@@ -1087,7 +1090,7 @@ class GameManager {
             this.autoPlay = false;
         }
 
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.clearRect(0, 0, this.config.CANVAS.WIDTH, this.config.CANVAS.HEIGHT);
 
         if (this.onSongSelect) {
             this.onSongSelect();

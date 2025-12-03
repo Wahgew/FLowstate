@@ -2,6 +2,10 @@ window.onload = async function() {
     const canvas = document.getElementById('gameWorld');
     const ctx = canvas.getContext('2d');
 
+    // Initialize ViewportManager early (Phase 2: Resolution Scaling)
+    window.viewportManager = new ViewportManager(canvas);
+    console.log('ViewportManager initialized');
+
     // Global volume state
     window.volumeState = {
         songVolume: 0.5,          // Default values
@@ -208,34 +212,32 @@ async function initializeGame(canvas, ctx) {
 function handleInitError(canvas, ctx, error) {
     console.error('Error initializing game:', error);
     ctx.fillStyle = 'black';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
     ctx.font = '24px nunito';
     ctx.fillStyle = 'red';
     ctx.textAlign = 'center';
-    ctx.fillText('Error loading game resources', canvas.width / 2, canvas.height / 2);
+    ctx.fillText('Error loading game resources', GameConfig.CANVAS.WIDTH / 2, GameConfig.CANVAS.HEIGHT / 2);
     ctx.font = '18px nunito';
-    ctx.fillText(error.message, canvas.width / 2, canvas.height / 2 + 30);
+    ctx.fillText(error.message, GameConfig.CANVAS.WIDTH / 2, GameConfig.CANVAS.HEIGHT / 2 + 30);
 }
 
 // Function to draw loading screen
 function drawLoadingScreen(ctx, progress, message) {
-    const canvas = ctx.canvas;
-
     // Clear the canvas first
     ctx.fillStyle = 'black';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
 
     // Draw loading message
     ctx.font = '40px nunito';
     ctx.fillStyle = 'white';
     ctx.textAlign = 'center';
-    ctx.fillText(message, canvas.width / 2, canvas.height / 2 - 50);
+    ctx.fillText(message, GameConfig.CANVAS.WIDTH / 2, GameConfig.CANVAS.HEIGHT / 2 - 50);
 
     // Draw progress bar
     const barWidth = 400;
     const barHeight = 20;
-    const x = (canvas.width - barWidth) / 2;
-    const y = canvas.height / 2;
+    const x = (GameConfig.CANVAS.WIDTH - barWidth) / 2;
+    const y = GameConfig.CANVAS.HEIGHT / 2;
 
     // Draw progress bar border
     ctx.strokeStyle = 'white';

@@ -31,9 +31,9 @@ class WelcomeScreen {
     // Draw colorful static screen
     drawColorfulStaticScreen() {
         // Clear canvas
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.clearRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
         this.ctx.fillStyle = 'black';
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
 
         // Draw title with colors
         const title = "FLOWSTATE";
@@ -55,7 +55,7 @@ class WelcomeScreen {
             }
         }
 
-        const startX = (this.canvas.width - totalWidth) / 2;
+        const startX = (GameConfig.CANVAS.WIDTH - totalWidth) / 2;
 
         // Draw each letter with unique color
         for (let i = 0; i < title.length; i++) {
@@ -76,13 +76,13 @@ class WelcomeScreen {
             x += currentWidth / 2;
 
             // Draw the letter
-            this.ctx.fillText(title[i], x, this.canvas.height / 2);
+            this.ctx.fillText(title[i], x, GameConfig.CANVAS.HEIGHT / 2);
         }
 
         // Draw click prompt
         this.ctx.font = '24px nunito';
         this.ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        this.ctx.fillText('Click or press ENTER to start', this.canvas.width / 2, this.canvas.height / 2 + 120);
+        this.ctx.fillText('Click or press ENTER to start', GameConfig.CANVAS.WIDTH / 2, GameConfig.CANVAS.HEIGHT / 2 + 120);
     }
 
     setupEventListeners() {
@@ -189,9 +189,9 @@ class WelcomeScreen {
 
     draw() {
         // Clear canvas
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.clearRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
         this.ctx.fillStyle = 'black';
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
 
         // Calculate opacity for fade out
         let opacity = 1;
@@ -221,7 +221,7 @@ class WelcomeScreen {
             }
         }
 
-        const startX = (this.canvas.width - totalWidth) / 2;
+        const startX = (GameConfig.CANVAS.WIDTH - totalWidth) / 2;
 
         // Scale frequencies to span the entire title
         const freqStep = Math.floor(this.analyser?.frequencyBinCount / title.length) || 1;
@@ -276,7 +276,7 @@ class WelcomeScreen {
 
             // Add visualization movement
             x += horizontalOffset * Math.sin(i + performance.now() / 500);
-            const y = this.canvas.height / 2 - vibration;
+            const y = GameConfig.CANVAS.HEIGHT / 2 - vibration;
 
             // Draw letter
             this.ctx.fillStyle = `hsla(${hue}, 80%, 60%, ${opacity})`;

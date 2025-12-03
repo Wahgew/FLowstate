@@ -20,7 +20,7 @@ class NoteRenderer {
      */
     clear() {
         this.ctx.fillStyle = 'black';
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillRect(0, 0, this.config.CANVAS.WIDTH, this.config.CANVAS.HEIGHT);
     }
 
     /**
@@ -39,7 +39,7 @@ class NoteRenderer {
             const x = laneStartX + (i * laneWidth);
             this.ctx.beginPath();
             this.ctx.moveTo(x, 0);
-            this.ctx.lineTo(x, this.canvas.height);
+            this.ctx.lineTo(x, this.config.CANVAS.HEIGHT);
             this.ctx.stroke();
         }
     }
@@ -197,7 +197,7 @@ class NoteRenderer {
             const y = timingSystem.calculateTimingLinePosition(line.hitTime, currentTime);
 
             // Only draw if visible
-            if (y >= this.config.NOTE.SPAWN_Y && y <= this.canvas.height) {
+            if (y >= this.config.NOTE.SPAWN_Y && y <= this.config.CANVAS.HEIGHT) {
                 this.ctx.beginPath();
                 this.ctx.moveTo(laneStartX, y);
                 this.ctx.lineTo(laneStartX + totalLaneWidth, y);
@@ -217,7 +217,7 @@ class NoteRenderer {
         this.ctx.font = `${fontSize} nunito`;
         this.ctx.fillStyle = color;
         this.ctx.textAlign = 'center';
-        this.ctx.fillText(text, this.canvas.width / 2, y);
+        this.ctx.fillText(text, this.config.CANVAS.WIDTH / 2, y);
         this.ctx.textAlign = 'left';
     }
 
@@ -259,7 +259,7 @@ class NoteRenderer {
         }
 
         const formattedAccuracy = accuracy.toFixed(2);
-        this.ctx.fillText(`${formattedAccuracy}%`, this.canvas.width - 20, 60);
+        this.ctx.fillText(`${formattedAccuracy}%`, this.config.CANVAS.WIDTH - 20, 60);
         this.ctx.textAlign = 'left';
     }
 
@@ -271,7 +271,7 @@ class NoteRenderer {
         this.ctx.font = '16px nunito';
         this.ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
         this.ctx.textAlign = 'right';
-        this.ctx.fillText(`${fps} FPS`, this.canvas.width - 80, 90);
+        this.ctx.fillText(`${fps} FPS`, this.config.CANVAS.WIDTH - 80, 90);
         this.ctx.textAlign = 'left';
     }
 
@@ -302,7 +302,7 @@ class NoteRenderer {
     drawRestartProgress(progress) {
         const barWidth = 200;
         const barHeight = 10;
-        const x = (this.canvas.width - barWidth) / 2;
+        const x = (this.config.CANVAS.WIDTH - barWidth) / 2;
         const y = 80;
 
         // Background
@@ -318,7 +318,7 @@ class NoteRenderer {
             this.ctx.fillStyle = 'white';
             this.ctx.font = '14px nunito';
             this.ctx.textAlign = 'center';
-            this.ctx.fillText('Hold R to restart', this.canvas.width / 2, y + 30);
+            this.ctx.fillText('Hold R to restart', this.config.CANVAS.WIDTH / 2, y + 30);
             this.ctx.textAlign = 'left';
         }
     }
@@ -337,7 +337,7 @@ class NoteRenderer {
         this.ctx.font = '24px nunito';
         this.ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         this.ctx.textAlign = 'right';
-        this.ctx.fillText(timeText, this.canvas.width - 20, this.canvas.height - 20);
+        this.ctx.fillText(timeText, this.config.CANVAS.WIDTH - 20, this.config.CANVAS.HEIGHT - 20);
         this.ctx.textAlign = 'left';
     }
 
@@ -351,8 +351,8 @@ class NoteRenderer {
         const config = this.config.VISUAL.HIT_ERROR_METER;
         if (!config.ENABLED) return;
 
-        const centerX = this.canvas.width / 2;
-        const y = this.canvas.height - config.Y_POSITION;
+        const centerX = this.config.CANVAS.WIDTH / 2;
+        const y = this.config.CANVAS.HEIGHT - config.Y_POSITION;
         const width = config.WIDTH;
         const height = config.HEIGHT;
 

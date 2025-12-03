@@ -33,7 +33,7 @@ class SongSelectUI {
         // Sort button properties
         this.sortButtons = {
             difficulty: {
-                x: this.canvas.width / 2 - 280,
+                x: GameConfig.CANVAS.WIDTH / 2 - 280,
                 y: 25,
                 width: 120,
                 height: 30,
@@ -41,7 +41,7 @@ class SongSelectUI {
                 label: 'Difficulty ↑'
             },
             title: {
-                x: this.canvas.width / 2 + 150,
+                x: GameConfig.CANVAS.WIDTH / 2 + 150,
                 y: 25,
                 width: 120,
                 height: 30,
@@ -85,11 +85,19 @@ class SongSelectUI {
         this.canvas.addEventListener('click', (event) => {
             if (!this.isVisible) return;
 
-            // Get mouse position relative to canvas
-            const rect = this.canvas.getBoundingClientRect();
-            const scale = this.canvas.width / rect.width;
-            const mouseX = (event.clientX - rect.left) * scale;
-            const mouseY = (event.clientY - rect.top) * scale;
+            // Get mouse position relative to canvas (use ViewportManager if available)
+            let mouseX, mouseY;
+            if (window.viewportManager) {
+                const logical = window.viewportManager.screenToLogical(event.clientX, event.clientY);
+                mouseX = logical.x;
+                mouseY = logical.y;
+            } else {
+                // Fallback
+                const rect = this.canvas.getBoundingClientRect();
+                const scale = GameConfig.CANVAS.WIDTH / rect.width;
+                mouseX = (event.clientX - rect.left) * scale;
+                mouseY = (event.clientY - rect.top) * scale;
+            }
 
             // Check if clicked on difficulty sort button
             const diffBtn = this.sortButtons.difficulty;
@@ -189,13 +197,19 @@ class SongSelectUI {
         this.canvas.addEventListener('mousemove', (event) => {
             if (!this.isVisible) return;
 
-            // Get mouse position relative to canvas
-            const rect = this.canvas.getBoundingClientRect();
-            const scale = this.canvas.width / rect.width; // Handle scaling
-            this.mousePosition = {
-                x: (event.clientX - rect.left) * scale,
-                y: (event.clientY - rect.top) * scale
-            };
+            // Get mouse position relative to canvas (use ViewportManager if available)
+            if (window.viewportManager) {
+                const logical = window.viewportManager.screenToLogical(event.clientX, event.clientY);
+                this.mousePosition = { x: logical.x, y: logical.y };
+            } else {
+                // Fallback
+                const rect = this.canvas.getBoundingClientRect();
+                const scale = GameConfig.CANVAS.WIDTH / rect.width;
+                this.mousePosition = {
+                    x: (event.clientX - rect.left) * scale,
+                    y: (event.clientY - rect.top) * scale
+                };
+            }
 
             // Check if mouse is over any song box
             this.checkMouseOverSongs();
@@ -208,13 +222,19 @@ class SongSelectUI {
         this.canvas.addEventListener('click', (event) => {
             if (!this.isVisible || this.isAnimating) return;
 
-            // Get mouse position relative to canvas
-            const rect = this.canvas.getBoundingClientRect();
-            const scale = this.canvas.width / rect.width; // Handle scaling
-            this.mousePosition = {
-                x: (event.clientX - rect.left) * scale,
-                y: (event.clientY - rect.top) * scale
-            };
+            // Get mouse position relative to canvas (use ViewportManager if available)
+            if (window.viewportManager) {
+                const logical = window.viewportManager.screenToLogical(event.clientX, event.clientY);
+                this.mousePosition = { x: logical.x, y: logical.y };
+            } else {
+                // Fallback
+                const rect = this.canvas.getBoundingClientRect();
+                const scale = GameConfig.CANVAS.WIDTH / rect.width;
+                this.mousePosition = {
+                    x: (event.clientX - rect.left) * scale,
+                    y: (event.clientY - rect.top) * scale
+                };
+            }
 
             // Check which song is being clicked
             this.checkMouseOverSongs();
@@ -266,7 +286,7 @@ class SongSelectUI {
         this.hoveredIndex = -1;
 
         // Get the center X position for the song boxes
-        const boxCenterX = this.canvas.width / 2;
+        const boxCenterX = GameConfig.CANVAS.WIDTH / 2;
         const boxLeft = boxCenterX - (this.songBoxWidth / 2);
 
         // Check each visible song
@@ -274,7 +294,7 @@ class SongSelectUI {
             const y = this.getYPosition(visibleIndex);
 
             // Skip if offscreen (for animation)
-            if (y < 80 || y > this.canvas.height - 150) return;
+            if (y < 80 || y > GameConfig.CANVAS.HEIGHT - 150) return;
 
             // Check if mouse is within this song's box
             if (this.mousePosition.x >= boxLeft &&
@@ -453,13 +473,13 @@ class SongSelectUI {
 
         // Clear canvas
         this.ctx.fillStyle = 'black';
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillRect(0, 0, GameConfig.CANVAS.WIDTH, GameConfig.CANVAS.HEIGHT);
 
         // Draw title
         this.ctx.font = '40px nunito';
         this.ctx.fillStyle = 'white';
         this.ctx.textAlign = 'center';
-        this.ctx.fillText('Song Selection', this.canvas.width / 2, 60);
+        this.ctx.fillText('Song Selection', GameConfig.CANVAS.WIDTH / 2, 60);
 
         // Draw sort buttons
         this.drawSortButtons();
@@ -487,7 +507,7 @@ class SongSelectUI {
             const y = this.getYPosition(visibleIndex);
 
             // Skip if offscreen (for animation)
-            if (y < 80 || y > this.canvas.height - 30) return;
+            if (y < 80 || y > GameConfig.CANVAS.HEIGHT - 30) return;
 
             // Check if selected or hovered
             const isSelected = originalIndex === this.selectedIndex;
@@ -504,14 +524,14 @@ class SongSelectUI {
 
             // Draw box background
             this.ctx.fillRect(
-                (this.canvas.width - this.songBoxWidth) / 2,
+                (GameConfig.CANVAS.WIDTH - this.songBoxWidth) / 2,
                 y,
                 this.songBoxWidth,
                 this.songBoxHeight
             );
 
             // Set up text positions
-            const boxCenterX = this.canvas.width / 2;
+            const boxCenterX = GameConfig.CANVAS.WIDTH / 2;
             const boxLeft = boxCenterX - (this.songBoxWidth / 2);
             const boxRight = boxCenterX + (this.songBoxWidth / 2);
 
@@ -559,11 +579,11 @@ class SongSelectUI {
         this.ctx.font = '16px nunito';
         this.ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
         this.ctx.textAlign = 'center';
-        this.ctx.fillText('Click song to play or press ENTER', this.canvas.width / 2, this.canvas.height - 15);
+        this.ctx.fillText('Click song to play or press ENTER', GameConfig.CANVAS.WIDTH / 2, GameConfig.CANVAS.HEIGHT - 15);
     }
 
     drawScrollIndicators() {
-        const centerX = this.canvas.width / 2;
+        const centerX = GameConfig.CANVAS.WIDTH / 2;
 
         // Draw up indicator (if not at the top or if wrapping is enabled)
         this.ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';

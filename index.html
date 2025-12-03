@@ -10,7 +10,7 @@
 </head>
 <body>
 <div id="gameContainer">
-    <canvas id="gameWorld" width="1920" height="1080" tabindex="0" autofocus></canvas>
+    <canvas id="gameWorld" tabindex="0" autofocus></canvas>
 
     <!-- Volume Controls -->
     <div class="volume-controls volume-collapsed">
@@ -178,10 +178,13 @@
 
 <!-- Settings Scripts -->
 <script type="text/javascript" src="SettingsUI.js"></script>
-<!-- Core Game Modules (Phase 1: Timing System) -->
+<!-- Core Game Modules -->
+<!-- Phase 1: Timing System -->
 <script type="text/javascript" src="GameConfig.js"></script>
 <script type="text/javascript" src="TimingSystem.js"></script>
 <script type="text/javascript" src="NoteRenderer.js"></script>
+<!-- Phase 2: Resolution Scaling -->
+<script type="text/javascript" src="ViewportManager.js"></script>
 <!-- Game Scripts -->
 <script type="text/javascript" src="OsuParse.js"></script>
 <script type="text/javascript" src="PlayerDataManager.js"></script>
